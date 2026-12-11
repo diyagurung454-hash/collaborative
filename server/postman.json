@@ -1,0 +1,161 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "postman",
+    "version": "1.0.0",
+    "description": ""
+  },
+  "servers": [
+    {
+      "url": "http://localhost:5002"
+    },
+    {
+      "url": ""
+    }
+  ],
+  "paths": {
+    "/api/tasks": {
+      "post": {
+        "summary": "Create Task",
+        "responses": {},
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "string"
+                    },
+                    "isCompleted": {
+                      "type": "boolean"
+                    },
+                    "dueDate": {
+                      "type": "string",
+                      "format": "date"
+                    }
+                  }
+                }
+              },
+              "example": [
+                {
+                  "title": "Watch the Sunrise",
+                  "description": "Visit a hilltop early in the morning to watch the sunrise",
+                  "isCompleted": false,
+                  "dueDate": "2026-12-21"
+                },
+                {
+                  "title": "Try a New Recipe",
+                  "description": "Prepare homemade chicken momos for dinner",
+                  "isCompleted": true,
+                  "dueDate": "2026-12-10"
+                },
+                {
+                  "title": "Build a Gaming Setup",
+                  "description": "Arrange a gaming desk with RGB lights and accessories",
+                  "isCompleted": false,
+                  "dueDate": "2026-12-28"
+                },
+                {
+                  "title": "Visit a Museum",
+                  "description": "Explore historical artifacts and ancient sculptures",
+                  "isCompleted": true,
+                  "dueDate": "2026-12-07"
+                },
+                {
+                  "title": "Start a Fitness Challenge",
+                  "description": "Complete a 30-day workout challenge",
+                  "isCompleted": false,
+                  "dueDate": "2027-01-15"
+                },
+                {
+                  "title": "Customize Phone Wallpaper",
+                  "description": "Design a personalized minimalist wallpaper",
+                  "isCompleted": true,
+                  "dueDate": "2026-12-09"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "get": {
+        "summary": "GET All Tasks",
+        "responses": {}
+      }
+    },
+    "/api/tasks/6b1b99851140d9558fa3f666": {
+      "get": {
+        "summary": "GET Task by ID",
+        "responses": {}
+      }
+    },
+    "/": {
+      "get": {
+        "summary": "GET Incomplete Tasks",
+        "responses": {}
+      }
+    },
+    "/api/tasks/6b1b99851140d9558fa3f665": {
+      "get": {
+        "summary": "Before Update task",
+        "responses": {}
+      },
+      "put": {
+        "summary": "Update Task",
+        "responses": {},
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "isCompleted": {
+                    "type": "boolean"
+                  },
+                  "dueDate": {
+                    "type": "string",
+                    "format": "date"
+                  }
+                }
+              },
+              "example": {
+                "title": "Old Recipe",
+                "description": "homemade buff momo",
+                "isCompleted": false,
+                "dueDate": "2026-12-27"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/tasks/6b1b99851140d9558fa3f669": {
+      "get": {
+        "summary": "Before Delete Task",
+        "responses": {}
+      },
+      "delete": {
+        "summary": "Delete Task",
+        "responses": {}
+      }
+    },
+    "/api/tasks/1234567": {
+      "get": {
+        "summary": "Test Invalid task ID",
+        "responses": {}
+      }
+    }
+  }
+}
